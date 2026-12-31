@@ -1,0 +1,57 @@
+/* The app's own look: its green band, Inter, and rounded cards. Colours are the app's (src/constants/theme.ts). */
+@font-face{font-family:Inter;font-weight:500;src:url(fonts/inter-500.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Inter;font-weight:700;src:url(fonts/inter-700.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Inter;font-weight:800;src:url(fonts/inter-800.woff2) format("woff2");font-display:swap}
+:root{--text:#0e1a14;--page:#fff;--card:#f3f7f2;--soft:#e8f0ea;--quiet:#5a6660;--green:#0f7b4a;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--text:#fff;--page:#0e1a14;--card:#17251d;--soft:#223328;--quiet:#b4c0b9;--green:#5fd3a0}}
+*{box-sizing:border-box}
+body{margin:0;font:500 17px/1.6 Inter,system-ui,sans-serif;color:var(--text);background:var(--page)}
+a{color:var(--green)}
+img{max-width:100%}
+.in{max-width:1080px;margin:0 auto;padding:0 20px}
+.band{position:relative;overflow:hidden;color:#fff;background:linear-gradient(135deg,#0a5a37,#0f7b4a 55%,#1f8a57);border-radius:0 0 28px 28px}
+.band>.hills{position:absolute;inset:0;width:100%;height:100%}
+.band .in{position:relative}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:20px}
+.top img{display:block;height:40px;width:auto}
+.top nav{display:flex;gap:8px}
+.top nav a{color:#fff;text-decoration:none;font-weight:700;font-size:15px;padding:8px 14px;border-radius:20px;background:#ffffff2b}
+.band h1{margin:0;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.page h1{font-size:clamp(30px,5vw,42px);padding:36px 0 34px;max-width:680px;margin:0 auto}
+.hero{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center;padding-top:48px}
+.hero h1{font-size:clamp(44px,7vw,76px)}
+.hero p{font-size:20px;margin:18px 0 0;max-width:30em}
+.stores{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 12px}
+.stores img{display:block;height:52px;width:auto}
+.hero .small{font-size:15px;margin:0;opacity:.92}
+.phones{display:flex;gap:18px;align-self:end}
+.phone{width:230px;border-radius:30px 30px 0 0;border:7px solid #0e1a14;border-bottom:0;background:#fff;display:block;height:430px;object-fit:cover;object-position:top}
+.phone+.phone{margin-top:44px;height:386px}
+h2{font-weight:800;font-size:clamp(26px,3.6vw,34px);letter-spacing:-.01em;line-height:1.2;margin:56px 0 20px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--card);border-radius:20px;padding:24px}
+.card h3{margin:14px 0 6px;font-size:19px;line-height:1.3}
+.card p{margin:0;color:var(--quiet)}
+.dot{width:52px;height:52px;border-radius:26px;background:var(--soft);display:grid;place-items:center}
+.dot svg{width:26px;height:26px;fill:none;stroke:var(--green);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.story{display:grid;grid-template-columns:1.1fr 1fr;gap:32px;align-items:end;background:var(--card);border-radius:20px;margin-top:56px;padding:0 32px;overflow:hidden}
+.story div{padding:32px 0}
+.story h2{margin:0 0 12px}
+.story p{margin:0 0 20px;color:var(--quiet)}
+.story svg{display:block;width:100%;height:auto}
+.btn{display:inline-block;background:#0f7b4a;color:#fff;text-decoration:none;font-weight:700;padding:12px 24px;border-radius:26px}
+.rows{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.rows a{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--card);border-radius:16px;padding:18px 20px;color:var(--text);text-decoration:none;font-weight:700}
+.rows a:after{content:"";width:9px;height:9px;border:solid var(--quiet);border-width:2px 2px 0 0;transform:rotate(45deg);flex:none}
+.text{max-width:720px;padding-top:12px;padding-bottom:8px}
+.text h2{font-size:22px;margin:36px 0 8px;font-weight:700}
+.text ul,.text ol{padding-left:1.3rem}
+.text li{margin:6px 0}
+.chart{display:block;width:100%;height:auto;margin:28px 0;border-radius:20px;border:1px solid var(--soft);background:#fff}
+footer{margin-top:64px;color:#fff;background:#0a5a37;border-radius:28px 28px 0 0}
+footer .in{display:flex;align-items:center;gap:28px;padding-top:32px;padding-bottom:32px}
+footer img{width:104px;height:104px;flex:none}
+footer p{margin:0 0 6px}
+footer a{color:#fff}
+@media(max-width:820px){.hero{grid-template-columns:1fr;padding-top:36px;gap:32px}.phones{justify-content:center}.phone{width:calc(50vw - 29px);max-width:230px;height:300px}.phone+.phone{height:264px;margin-top:36px}.cards,.rows,.story{grid-template-columns:1fr}.story{gap:0;padding:0 24px}.story div{padding:28px 0 12px}h2{margin-top:44px}.top nav a.wide{display:none}}
+@media(max-width:480px){footer .in{align-items:flex-start;gap:18px}footer img{width:76px;height:76px}.stores img{height:46px}}
