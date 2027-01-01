@@ -20,3 +20,15 @@ footer{background:#0A5A37;color:#fff}footer .w{display:flex;gap:28px;align-items
 @media(prefers-color-scheme:dark){body{background:#0E1A14;color:#fff}.pale{background:#17251D}.ph{border-color:#3A4B41}.was,.smp,.pv li p,.fq p{color:#B4C0B9}.pv li{border-color:#3A4B41}}
 a:focus-visible{outline:3px solid #8CF0B8;outline-offset:3px;border-radius:6px}
 @media(max-width:360px){.top img{height:36px}nav{gap:12px;font-size:14px;white-space:nowrap}h1,.nite h1{font-size:43px}}
+
+/* Footer, all pages: the badge beside the contact, links in columns with room for a thumb (owner, 2027-01-01) */
+footer .ft{display:grid;grid-template-columns:auto 1fr;gap:28px 64px;align-items:center;padding-block:48px 40px}
+footer .who{display:flex;align-items:center;gap:24px}
+footer .ft img{width:120px;height:120px;flex:none}
+footer .ft p{margin:0}footer .who p{font-size:16px;color:#D5E9DD}
+footer .who a{display:inline-block;padding:6px 0;font-size:20px;font-weight:700;color:#fff;text-decoration:none}
+footer .lk{display:grid;grid-template-columns:repeat(3,auto);justify-content:end;gap:4px 48px}
+footer .lk a{display:block;padding:10px 0;font-size:16px;font-weight:600;color:#fff;text-decoration:none}
+footer .ft a:hover{text-decoration:underline}
+footer .ft .nt{grid-column:1/-1;padding-top:20px;border-top:1px solid rgba(255,255,255,.2);font-size:14px;color:#D5E9DD}
+@media(max-width:760px){footer .ft{grid-template-columns:1fr;gap:28px;padding-block:40px 32px}footer .who{gap:18px}footer .ft img{width:96px;height:96px}footer .lk{grid-template-columns:1fr 1fr;justify-content:stretch;gap:0 20px}footer .lk a{padding:11px 0;font-size:17px}}
