@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Stop Yeayo emails</title><meta name="description" content="Stop the weekly and monthly summary emails from Yeayo."><meta name="theme-color" content="#0a5a37"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><link rel="canonical" href="https://yeayo.app/unsubscribe/"><meta property="og:type" content="website"><meta property="og:site_name" content="Yeayo"><meta property="og:url" content="https://yeayo.app/unsubscribe/"><meta property="og:title" content="Stop Yeayo emails"><meta property="og:description" content="Stop the weekly and monthly summary emails from Yeayo."><meta property="og:image" content="https://yeayo.app/img/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="alternate icon" href="../favicon.ico"><link rel="apple-touch-icon" href="../apple-touch-icon.png"><link rel="preload" href="../fonts/inter-500.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../fonts/inter-700.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../fonts/inter-800.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="../style.css"></head><body>
+<header class="band page"><svg class="hills" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 84C18 60 33 92 52 72S84 44 100 60V100H0Z" fill="#fff" fill-opacity=".07"/><path d="M0 96C23 76 43 98 64 85S89 70 100 78V100H0Z" fill="#fff" fill-opacity=".08"/></svg><div class="in"><div class="top"><a href="../"><img src="../img/logo-white.svg" width="158" height="40" alt="Yeayo"></a><nav><a class="wide" href="../our-story/">Our story</a><a href="../support/">Support</a></nav></div><h1>Stop emails</h1></div></header>
+<main class="in text"><p id="say">Press the button to stop the <span id="kind">weekly and monthly</span> summary emails from Yeayo.</p>
+<p><button id="stop" type="button" style="font:700 17px/1.2 Inter,sans-serif;color:#fff;background:#0a5a37;border:0;border-radius:14px;padding:15px 26px;cursor:pointer">Stop these emails</button></p>
+<p>You can turn them back on in the app, under Settings.</p>
+<noscript><p>This page needs JavaScript. You can also turn the emails off in the app, under Settings, or write to support@yeayo.app.</p></noscript>
+<script>
+(function () {
+  var words = new URLSearchParams(location.hash.slice(1));
+  var token = words.get('t') || '', kind = words.get('kind');
+  var say = document.getElementById('say'), stop = document.getElementById('stop');
+  if (kind === 'weekly' || kind === 'monthly') document.getElementById('kind').textContent = kind; else kind = null;
+  if (!/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(token)) {
+    say.textContent = 'This link is not complete. Open it again from the email, or turn the emails off in the app, under Settings.';
+    stop.hidden = true;
+    return;
+  }
+  stop.onclick = function () {
+    stop.disabled = true;
+    fetch('https://hbhdgzoomrgkodsobhug.supabase.co/functions/v1/unsubscribe?t=' + token + (kind ? '&kind=' + kind : ''), { method: 'POST' })
+      .then(function (r) { return r.text().then(function (t) { say.textContent = t; stop.hidden = r.ok || r.status === 404; stop.disabled = false; }); })
+      .catch(function () { say.textContent = 'That did not work. Check your connection and press the button again.'; stop.disabled = false; });
+  };
+})();
+</script>
+</main>
+<footer><div class="in ft"><div class="who"><img src="../img/badge-white.svg" width="120" height="120" alt="Your excuses are your own"><div><p>Questions?</p><a href="mailto:support@yeayo.app">support@yeayo.app</a></div></div><nav class="lk" aria-label="More pages"><a href="../our-story/">Our story</a><a href="../support/">Support</a><a href="../privacy/">Privacy policy</a><a href="../terms/">Terms</a><a href="../delete-account/">Delete account</a></nav><p class="nt">Yeayo is for fitness and accountability. It is not medical advice.</p></div></footer></body></html>
